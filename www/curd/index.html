@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Login - Gestión de Usuarios</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestión de Usuarios</h1>
+        
+        <!-- Formulario para crear/editar -->
+        <div class="form-container">
+            <h2 id="formTitle">Crear Nuevo Usuario</h2>
+            <form id="userForm">
+                <input type="hidden" id="userId" name="id">
+                
+                <div class="form-group">
+                    <label for="nick">Nick:</label>
+                    <input type="text" id="nick" name="nick" required maxlength="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">Tipo:</label>
+                    <select id="type" name="type" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="1">Administrador</option>
+                        <option value="2">Moderador</option>
+                        <option value="3">Usuario</option>
+                    </select>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn">Crear Usuario</button>
+                    <button type="button" id="cancelBtn" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Tabla de usuarios -->
+        <div class="table-container">
+            <h2>Lista de Usuarios</h2>
+            <table id="usersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nick</th>
+                        <th>Tipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr><td colspan="4">Cargando usuarios...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
